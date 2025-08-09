@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bosanski — Prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Screen 1: Onboarding & Test -->
+    <section class="screen" id="screen-onboard">
+      <header class="top">
+        <div class="logo">Bosanski</div>
+        <button class="link small" id="skip-onboard">Überspringen</button>
+      </header>
+      <main class="center">
+        <h1>Učite bosanski — individuell & effizient</h1>
+        <p class="muted">Wähle deine Lernziele</p>
+        <div class="cards">
+          <button class="goal">Grundkenntnisse</button>
+          <button class="goal">Konversation</button>
+          <button class="goal">Beruflich</button>
+          <button class="goal">Uni / Studium</button>
+        </div>
+        <button class="primary" id="start-test">Einstufungstest starten</button>
+        <p class="foot">Dauert ~6 Minuten — Spracheingabe optional</p>
+      </main>
+    </section>
+
+    <!-- Screen 2: Home / Dashboard -->
+    <section class="screen hidden" id="screen-home">
+      <header class="top">
+        <div class="logo small">Dobro došli, Janis</div>
+        <div class="level">A1</div>
+      </header>
+      <main>
+        <div class="today-card">
+          <h2>Deine heutige Session</h2>
+          <p>25 Min · Thema: Trgovina</p>
+          <div class="progress"><div class="bar" style="width:33%"></div></div>
+          <div class="row">
+            <button class="primary" id="start-lesson">Start</button>
+            <button id="quick-practice">Kurz üben</button>
+          </div>
+        </div>
+
+        <div class="quick-icons">
+          <button data-nav="vocab">Vokabeln (SRS)</button>
+          <button data-nav="speak">Sprechen</button>
+          <button data-nav="lessons">Lektionen</button>
+          <button data-nav="progress">Fortschritt</button>
+        </div>
+
+        <div class="feed">
+          <h3>Empfohlen</h3>
+          <div class="feed-item">
+            <strong>Lekcija 3 · Trgovina</strong>
+            <p>10 Vokabeln · 1 Dialog</p>
+            <button class="ghost" id="open-lesson">Zur Lektion</button>
+          </div>
+        </div>
+      </main>
+      <nav class="bottom">
+        <button class="active">Home</button>
+        <button>Lernen</button>
+        <button>Tandem</button>
+        <button>Profil</button>
+      </nav>
+    </section>
+
+    <!-- Screen 3: Lesson Player -->
+    <section class="screen hidden" id="screen-lesson">
+      <header class="top">
+        <button class="link" id="back-home">&larr;</button>
+        <div class="title">Lekcija 3 · Trgovina</div>
+      </header>
+      <main>
+        <div class="stepper">Warmup · Vokabel · Grammatik · Hören · Sprechen · Quiz</div>
+        <div class="cardlist">
+          <div class="card active" data-step="vocab">
+            <h3>Vokabeln</h3>
+            <div class="vocab-item">
+              <div class="word">zdravo <span class="phon">[zdravo]</span></div>
+              <p class="muted">hallo — Zdravo! Kako si?</p>
+            </div>
+            <button class="primary" id="to-grammar">Weiter</button>
+          </div>
+          <div class="card" data-step="grammar">
+            <h3>Grammatik</h3>
+            <p>Präsensbildung — kurze Regel + Übung</p>
+            <button class="primary" id="to-listen">Weiter</button>
+            <button class="ghost" id="back-vocab">Zurück</button>
+          </div>
+          <div class="card" data-step="listen">
+            <h3>Hörübung</h3>
+            <p>Dialog (30s)</p>
+            <button class="primary" id="to-speak">Sprechen</button>
+            <button class="ghost" id="back-grammar">Zurück</button>
+          </div>
+          <div class="card" data-step="speak">
+            <h3>Sprechaufgabe</h3>
+            <p>Beantworte: Kako se zoveš?</p>
+            <div class="rec-panel">
+              <button class="record" id="record-btn">Aufnehmen</button>
+              <div id="sim-result" class="sim-result hidden">
+                <p><strong>Erkannt:</strong> Ja se zovem Janis</p>
+                <p><strong>Score:</strong> 84 / 100</p>
+                <button id="save-speak" class="primary">Zur Lektion speichern</button>
+              </div>
+            </div>
+            <button class="ghost" id="back-listen">Zurück</button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- Screen 4: Vokabel Review (SRS) -->
+    <section class="screen hidden" id="screen-vocab">
+      <header class="top">
+        <button class="link" id="vocab-back">&larr;</button>
+        <div class="title">Wiederholen — Vokabeln</div>
+      </header>
+      <main>
+        <div class="srs-card">
+          <div class="front">
+            <div class="word">hvala</div>
+            <div class="phon">[xvala]</div>
+          </div>
+          <div class="back hidden">
+            <div class="translation">Danke — Hvala puno.</div>
+            <div class="actions">
+              <button class="green" id="know">Ich konnte das</button>
+              <button class="red" id="dont-know">Noch nicht</button>
+            </div>
+          </div>
+        </div>
+        <p class="muted">Swipe Up = known · Swipe Down = repeat (simuliert via buttons)</p>
+      </main>
+    </section>
+
+    <!-- Screen 5: Speaking Deep Dive -->
+    <section class="screen hidden" id="screen-speak">
+      <header class="top">
+        <button class="link" id="speak-back">&larr;</button>
+        <div class="title">Sprechen — Begrüßungen</div>
+      </header>
+      <main>
+        <p class="muted">Prompt: Kako se zoveš?</p>
+        <div class="rec-panel">
+          <button class="record primary" id="deep-record">Aufnehmen (10s)</button>
+          <div id="deep-result" class="hidden result-box">
+            <h4>Analyse</h4>
+            <p><strong>Transkript:</strong> Ja se zovem Janis</p>
+            <p><strong>Wort-Scoring:</strong></p>
+            <ul>
+              <li>Ja — good</li>
+              <li>se — good</li>
+              <li>zovem — ok</li>
+              <li>Janis — good</li>
+            </ul>
+            <div class="phon-heatmap">
+              <div>r: problem</div>
+              <div>v: ok</div>
+            </div>
+            <button class="primary" id="deep-repeat">Nochmal</button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- Screen 6: Fortschritt Detail -->
+    <section class="screen hidden" id="screen-progress">
+      <header class="top">
+        <button class="link" id="progress-back">&larr;</button>
+        <div class="title">Fortschritt</div>
+      </header>
+      <main>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="num">A1 → A2</div>
+            <div class="muted">CEFR-Timeline</div>
+          </div>
+          <div class="kpi">
+            <div class="num">72%</div>
+            <div class="muted">Vokabel-Festigkeit</div>
+          </div>
+          <div class="kpi">
+            <div class="num">84</div>
+            <div class="muted">Aussprache-Score</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="adjust-plan">Lernplan anpassen</button>
+          <button id="export-pdf">PDF-Report</button>
+        </div>
+      </main>
+    </section>
+
+    <footer class="legal">Prototype — keine echten ASR-Services. Lokale Simulation.</footer>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
